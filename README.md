@@ -23,30 +23,26 @@ powershell -ExecutionPolicy Bypass -File scripts/link-skills-windows.ps1
 bash scripts/link-skills-unix.sh
 ```
 
-Start a new session in your agent, then ask for a skill by name. In Claude Code, you can also type `/code-quiz-me`.
-
 The script links every skill into two folders and skips anything already there:
 
 | Folder | Used by |
 |---|---|
-| `~/.claude/skills` | Claude Code |
-| `~/.agents/skills` | Codex and other compatible agents |
+| `~/.claude/skills` | Claude Code, OpenCode |
+| `~/.agents/skills` | Codex, Antigravity, OpenCode |
+
+Start a new session in your agent, then ask for a skill by name. In Claude Code, you can also type `/code-quiz-me`.
 
 ## Other agents
 
-If your agent doesn't read either folder, use one of these instead. They may install copies, which you update by running the command again.
+If your agent doesn't read either folder, use one of these instead.
 
-**Gemini CLI**
-
-```bash
-gemini skills install https://github.com/JVng36/agent-skills.git --path skills/engineering
-```
-
-**Cursor, OpenCode, Windsurf, and others** (requires Node.js)
+**Cursor, Windsurf, and others** (requires Node.js)
 
 ```bash
 npx skills@latest add JVng36/agent-skills
 ```
+
+This may install copies. To update them, run `npx skills@latest update`.
 
 **Hermes**
 
