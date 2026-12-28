@@ -23,6 +23,8 @@ powershell -ExecutionPolicy Bypass -File scripts/link-skills-windows.ps1
 bash scripts/link-skills-unix.sh
 ```
 
+Start a new session in your agent, then ask for a skill by name. In Claude Code, you can also type `/code-quiz-me`.
+
 The script links every skill into two folders and skips anything already there:
 
 | Folder | Used by |
@@ -30,11 +32,25 @@ The script links every skill into two folders and skips anything already there:
 | `~/.claude/skills` | Claude Code |
 | `~/.agents/skills` | Codex and other compatible agents |
 
-Start a new session in your agent, then ask for a skill by name. In Claude Code, you can also type `/code-quiz-me`.
+## Other agents
 
-## Hermes
+If your agent doesn't read either folder, use one of these instead. They may install copies, which you update by running the command again.
 
-Hermes reads the skills straight from the clone, so it doesn't need the install script. These steps also work on a server.
+**Gemini CLI**
+
+```bash
+gemini skills install https://github.com/JVng36/agent-skills.git --path skills/engineering
+```
+
+**Cursor, OpenCode, Windsurf, and others** (requires Node.js)
+
+```bash
+npx skills@latest add JVng36/agent-skills
+```
+
+**Hermes**
+
+Hermes reads the skills straight from the clone, so it doesn't need the install script. These steps also work on a server. If Hermes runs in Docker, mount the repo into the container and use the path as it appears there.
 
 1. Clone the repo as the user that runs Hermes:
 
@@ -55,26 +71,6 @@ Hermes reads the skills straight from the clone, so it doesn't need the install 
      external_dirs:
        - ~/agent-skills/skills
    ```
-
-4. Start a new Hermes session and type `/code-quiz-me`.
-
-If Hermes runs in Docker, mount the repo into the container and use the path as it appears there.
-
-## Other agents
-
-If your agent doesn't read either folder, use one of these instead. They may install copies, which you update by running the command again.
-
-**Gemini CLI**
-
-```bash
-gemini skills install https://github.com/JVng36/agent-skills.git --path skills/engineering
-```
-
-**Cursor, OpenCode, Windsurf, and others** (requires Node.js)
-
-```bash
-npx skills@latest add JVng36/agent-skills
-```
 
 ## Update
 
