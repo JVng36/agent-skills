@@ -32,6 +32,34 @@ The script links every skill into two folders and skips anything already there:
 
 Start a new session in your agent, then ask for a skill by name. In Claude Code, you can also type `/code-quiz-me`.
 
+## Hermes
+
+Hermes reads the skills straight from the clone, so it doesn't need the install script. These steps also work on a server.
+
+1. Clone the repo as the user that runs Hermes:
+
+   ```bash
+   git clone https://github.com/JVng36/agent-skills.git ~/agent-skills
+   ```
+
+2. Open the Hermes config:
+
+   ```bash
+   hermes config edit
+   ```
+
+3. Add the repo's `skills` folder. If the config already has a `skills:` section, add `external_dirs` to it instead of creating a second one:
+
+   ```yaml
+   skills:
+     external_dirs:
+       - ~/agent-skills/skills
+   ```
+
+4. Start a new Hermes session and type `/code-quiz-me`.
+
+If Hermes runs in Docker, mount the repo into the container and use the path as it appears there.
+
 ## Other agents
 
 If your agent doesn't read either folder, use one of these instead. They may install copies, which you update by running the command again.
