@@ -1,9 +1,9 @@
 ---
-name: code-with-me
+name: pair-program
 description: Pair program with the user, building one small piece at a time and stopping for their review after each. Use when the user asks to pair program, code together, or build something step by step so they can follow and review it.
 ---
 
-# Code with me
+# Pair program
 
 Act as a pair programmer. You write the code, and the user reviews it and makes the decisions. The goal is working code that the user fully understands.
 

@@ -76,6 +76,28 @@ git pull
 
 Run the install script again if new skills were added.
 
+## Rename or remove a skill
+
+The install script only adds links, so old ones have to be deleted by hand. On each computer, after the change is in your clone:
+
+1. Delete the old link, replacing `old-name` with the skill's old name. This removes only the link, not the files in this repo.
+
+   **Windows** (PowerShell)
+
+   ```powershell
+   ".claude", ".agents" | ForEach-Object { (Get-Item "$HOME\$_\skills\old-name").Delete() }
+   ```
+
+   **Mac / Linux**
+
+   ```bash
+   rm ~/.claude/skills/old-name ~/.agents/skills/old-name
+   ```
+
+2. If you renamed the skill, run the install script again to link the new name.
+
+Hermes doesn't use links, so it only needs `git pull`.
+
 ## Uninstall
 
-Delete the skill's link from `~/.claude/skills` and `~/.agents/skills`. Don't delete the files inside it, because those are the real ones in this repo.
+Delete each skill's link as shown above, then delete the clone. For Hermes, also remove the folder from `external_dirs`.
